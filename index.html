@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>Mystery Note｜マダミス手帳</title>
+<style>
+:root{--bg:#11131b;--panel:#1b1f2b;--panel2:#232938;--gold:#c6a66b;--cream:#eee8dc;--muted:#a7adba;--line:#353c4b;--red:#b86d70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252b3a 0,#11131b 55%);color:var(--cream);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;min-height:100vh}
+header{padding:24px 20px 18px;border-bottom:1px solid var(--line);background:#11131bdd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:13px}.sigil{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--gold)}h1{font-family:Georgia,serif;font-size:25px;letter-spacing:.08em;margin:2px 0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.content{max-width:1050px;margin:24px auto;padding:0 18px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:12px 14px;font:inherit}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#171923;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit}.btn.secondary{background:transparent;color:var(--gold)}.btn.danger{border-color:#805256;color:#e1a4a4;background:transparent}.btn.small{padding:6px 9px;font-size:12px}
+.stats{display:flex;gap:12px;margin-bottom:18px}.stat{background:#1b1f2b;border:1px solid var(--line);padding:13px 17px;border-radius:11px;min-width:120px}.stat b{font-size:23px;color:var(--gold);display:block}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}.card{background:linear-gradient(145deg,#222838,#191d28);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:.18s}.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cover{height:105px;background:linear-gradient(120deg,#30384a,#181c27);display:flex;align-items:center;justify-content:center;color:#8f7956;font-size:36px}.cardbody{padding:15px}.card h3{margin:0 0 8px;font-family:Georgia,serif;font-size:18px}.meta{color:var(--muted);font-size:12px;line-height:1.8}
+.tag{display:inline-block;border:1px solid #65573f;color:#d9bd87;border-radius:20px;padding:3px 8px;font-size:10px;margin:8px 5px 0 0}.empty{border:1px dashed #4b5261;border-radius:14px;padding:42px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--cream);font-size:18px;margin:10px}
+.modal{display:none;position:fixed;inset:0;background:#05070bdc;z-index:5;overflow:auto;padding:20px}.modal.open{display:block}.dialog{max-width:780px;margin:20px auto;background:#1a1f2b;border:1px solid #555064;border-radius:15px;padding:22px;box-shadow:0 20px 70px #0009}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:17px}.dialog h2{font-family:Georgia,serif;margin:0;color:var(--gold)}.close{background:none;border:0;color:var(--cream);font-size:25px;cursor:pointer}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d6c7a8}
+.field input,.field textarea,.field select{width:100%;background:#111520;border:1px solid #3d4555;color:var(--cream);border-radius:8px;padding:11px;font:inherit}.field textarea{min-height:90px;resize:vertical}
+.hint{font-size:11px;color:var(--muted)}.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photoitem{width:145px;background:#111520;border:1px solid var(--line);border-radius:9px;padding:7px}.photoitem img{width:100%;height:105px;object-fit:cover;border-radius:6px;cursor:zoom-in}.photoitem select{width:100%;margin:6px 0;background:#1b1f2b;color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:6px}.photoitem button{width:100%}
+.actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.detail{line-height:1.8}.detail h3{color:var(--gold);font-size:13px;letter-spacing:.08em;margin:18px 0 5px}.detail p{white-space:pre-wrap;margin:0;color:#e4e0d8}
+.detailphotos{display:flex;gap:10px;flex-wrap:wrap}.detailphoto{width:135px;background:#111520;border:1px solid var(--line);border-radius:8px;padding:6px}.detailphoto img{width:100%;height:110px;object-fit:cover;border-radius:6px;cursor:zoom-in}.detailphoto small{display:block;color:var(--muted);font-size:11px;margin:4px 0}
+.footer{text-align:center;color:#777f8f;font-size:11px;margin-top:35px;line-height:1.8}.notice{background:#282537;border-left:3px solid var(--gold);padding:10px 12px;border-radius:5px;color:#c9c4d0;font-size:11px;margin:15px 0}
+.backupbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:12px;background:#1b1f2b;border:1px solid var(--line);border-radius:11px}.backupbar span{font-size:12px;color:var(--muted);align-self:center;margin-right:auto}
+.viewer{display:none;position:fixed;inset:0;background:#05070bf2;z-index:10;align-items:center;justify-content:center;padding:15px}.viewer.open{display:flex}.viewer img{max-width:95vw;max-height:82vh;object-fit:contain;border-radius:8px}.viewerbox{max-width:100%;text-align:center}.viewerbuttons{display:flex;justify-content:center;gap:8px;margin-top:10px}
+@media(max-width:600px){header{padding:17px 14px}.content{padding:0 13px 35px;margin-top:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.dialog{padding:17px;margin:5px auto}.stats{gap:8px}.stat{flex:1;min-width:0;padding:10px}.topline .sub{max-width:170px}.toolbar .btn{flex:1}.backupbar span{width:100%}.photoitem{width:calc(50% - 5px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap topline"><div class="brand"><div class="sigil">⌕</div><div><div class="eyebrow">PRIVATE CASE ARCHIVE</div><h1>MYSTERY NOTE</h1><div class="sub">あなたのマーダーミステリー記録帳</div></div></div><div class="eyebrow">CASE FILES · V2</div></div></header>
+<main class="content">
+<div class="toolbar"><input id="search" class="search" placeholder="作品名・役名・主催者で検索…"><button class="btn" id="add">＋ 新しい記録</button></div>
+<div class="backupbar"><span>記録のバックアップは定期的に保存してね。</span><button class="btn secondary small" id="exportBtn">バックアップを書き出す</button><button class="btn secondary small" id="importBtn">バックアップを復元</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+<div class="stats"><div class="stat"><b id="count">0</b><span>PLAYED CASES</span></div><div class="stat"><b id="solved">0</b><span>犯人を当てた回数</span></div></div>
+<section id="list" class="grid"></section>
+<div class="footer">MYSTERY NOTE · PRIVATE ARCHIVE<br>記録と写真はこのブラウザ内に保存されます。バックアップファイルはご自身で安全な場所に保管してください。</div>
+</main>
+
+<div class="modal" id="formModal"><div class="dialog"><div class="dialoghead"><h2 id="formTitle">新しい事件を記録</h2><button class="close" data-close="formModal">×</button></div>
+<form id="recordForm"><input type="hidden" id="recordId"><div class="formgrid">
+<div class="field"><label for="title">作品名 *</label><input id="title" required placeholder="例：消えたパンツと空飛ぶ魚"></div>
+<div class="field"><label for="date">プレイ日</label><input id="date" type="date"></div>
+<div class="field"><label for="host">主催者・ゲームマスター</label><input id="host" placeholder="名前・団体名"></div>
+<div class="field"><label for="players">参加人数</label><input id="players" type="number" min="1" placeholder="例：5"></div>
+<div class="field"><label for="role">自分の役名</label><input id="role" placeholder="キャラクター名"></div>
+<div class="field"><label for="goal">個人目標</label><input id="goal" placeholder="自分の達成目標"></div>
+<div class="field"><label for="goalDone">個人目標の達成</label><select id="goalDone"><option value="未記録">未記録</option><option>達成</option><option>未達成</option><option>一部達成</option></select></div>
+<div class="field"><label for="guess">犯人推理</label><select id="guess"><option value="未記録">未記録</option><option>正解</option><option>不正解</option><option>犯人当てなし</option></select></div>
+<div class="field full"><label for="impression">感想・思い出</label><textarea id="impression" placeholder="印象に残った場面、楽しかったことなど"></textarea></div>
+<div class="field full"><label for="photos">写真を追加（複数枚OK）</label><input id="photos" type="file" accept="image/*" multiple><div class="hint">写真ごとに「シナリオ写真」「集合写真」「その他」を設定できます。画像の原本を保存します。</div><div id="photoPreview" class="photos"></div></div>
+</div><div class="notice">写真の文字読み取り（OCR）はまだありません。写真は原本のまま保存し、必要な情報は入力欄に記録してください。</div><div class="actions"><button type="button" class="btn secondary" data-close="formModal">キャンセル</button><button type="submit" class="btn">記録を保存</button></div></form></div></div>
+
+<div class="modal" id="detailModal"><div class="dialog"><div class="dialoghead"><h2>CASE DETAILS</h2><button class="close" data-close="detailModal">×</button></div><div id="detailContent" class="detail"></div><div class="actions"><button class="btn secondary" id="editBtn">編集</button><button class="btn danger" id="deleteBtn">削除</button><button class="btn" data-close="detailModal">閉じる</button></div></div></div>
+<div class="viewer" id="viewer"><div class="viewerbox"><img id="viewerImg" alt="拡大写真"><div class="viewerbuttons"><button class="btn secondary" id="downloadPhoto">写真を保存</button><button class="btn" id="closeViewer">閉じる</button></div></div></div>
+<script>
+const DB='mystery-note-db',STORE='records';let db,records=[],activeId=null,photos=[],photoCats=[],viewerUrl=null,viewerName='mystery-photo.jpg';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function put(v){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function del(id){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function blobOf(p){return p instanceof Blob?p:(p&&p.blob instanceof Blob?p.blob:null)}
+function categoryOf(r,i){return (r.photoCategories||[])[i]||'その他'}
+function refresh(){let q=$('search').value.toLowerCase();let filtered=records.filter(r=>[r.title,r.role,r.host].join(' ').toLowerCase().includes(q));$('count').textContent=records.length;$('solved').textContent=records.filter(r=>r.guess==='正解').length;
+$('list').innerHTML=filtered.length?filtered.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r=>`<article class="card" data-id="${esc(r.id)}"><div class="cover">${r.photos?.length?'▧':'⌕'}</div><div class="cardbody"><h3>${esc(r.title)}</h3><div class="meta">${esc(r.date||'日付未登録')}<br>役：${esc(r.role||'未登録')}<br>主催者・GM：${esc(r.host||'未登録')}</div><span class="tag">${esc(r.guess||'未記録')}</span><span class="tag">写真 ${r.photos?.length||0}枚</span></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1"><div style="font-size:32px;color:#c6a66b">⌕</div><strong>まだ事件記録がありません</strong>最初のマダミスを登録してみましょう。</div>';
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>showDetail(c.dataset.id))}
+function openForm(r){$('recordForm').reset();photos=[];photoCats=[];$('photoPreview').innerHTML='';$('recordId').value=r?.id||'';$('formTitle').textContent=r?'記録を編集':'新しい事件を記録';
+['title','date','host','players','role','goal','goalDone','guess','impression'].forEach(k=>$(k).value=r?.[k]??(k==='goalDone'||k==='guess'?'未記録':''));
+photos=(r?.photos||[]).slice();photoCats=photos.map((p,i)=>categoryOf(r,i));renderPhotos();$('formModal').classList.add('open')}
+function renderPhotos(){ $('photoPreview').innerHTML=photos.map((p,i)=>{let b=blobOf(p);let u=b?URL.createObjectURL(b):'';return `<div class="photoitem"><img src="${u}" alt="写真プレビュー" data-preview="${i}"><select data-cat="${i}"><option ${photoCats[i]==='シナリオ写真'?'selected':''}>シナリオ写真</option><option ${photoCats[i]==='集合写真'?'selected':''}>集合写真</option><option ${photoCats[i]==='その他'?'selected':''}>その他</option></select><button type="button" class="btn danger small" data-remove="${i}">この写真を削除</button></div>`}).join('');
+document.querySelectorAll('[data-cat]').forEach(s=>s.onchange=()=>photoCats[+s.dataset.cat]=s.value);
+document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{let i=+b.dataset.remove;photos.splice(i,1);photoCats.splice(i,1);renderPhotos()});
+document.querySelectorAll('[data-preview]').forEach(im=>im.onclick=()=>openViewer(blobOf(photos[+im.dataset.preview]),'preview.jpg'))}
+$('photos').onchange=e=>{let added=Array.from(e.target.files);photos.push(...added);photoCats.push(...added.map(()=> 'その他'));renderPhotos();e.target.value=''};
+$('recordForm').onsubmit=async e=>{e.preventDefault();let id=$('recordId').value||crypto.randomUUID();let r={id};['title','date','host','players','role','goal','goalDone','guess','impression'].forEach(k=>r[k]=$(k).value);r.photos=photos;r.photoCategories=photoCats;try{await put(r);records=await all();$('formModal').classList.remove('open');refresh()}catch(err){alert('保存できませんでした。写真の容量が大きい可能性があります。写真を減らして再度お試しください。')}};
+function showDetail(id){activeId=id;let r=records.find(x=>x.id===id);let groups=['シナリオ写真','集合写真','その他'];let photoHtml=groups.map(g=>{let items=(r.photos||[]).map((p,i)=>({p,i})).filter(x=>categoryOf(r,x.i)===g);if(!items.length)return '';return `<h3>${g}（${items.length}枚）</h3><div class="detailphotos">${items.map(({p,i})=>{let b=blobOf(p);let u=b?URL.createObjectURL(b):'';return `<div class="detailphoto"><img src="${u}" alt="保存写真" data-openphoto="${i}"><small>${esc(p.name||p.blob?.name||'写真')}</small><button class="btn secondary small" data-savephoto="${i}">写真を保存</button></div>`}).join('')}</div>`}).join('');
+$('detailContent').innerHTML=`<h2 style="color:var(--cream);font-family:Georgia,serif">${esc(r.title)}</h2><div class="meta">${esc(r.date||'日付未登録')} · ${esc(r.players||'人数未登録')}人</div>${[['主催者・GM',r.host],['自分の役名',r.role],['個人目標',r.goal],['目標達成',r.goalDone],['犯人推理',r.guess],['感想・思い出',r.impression]].map(([k,v])=>`<h3>${k}</h3><p>${esc(v||'未登録')}</p>`).join('')}${photoHtml||'<h3>保存した写真（0枚）</h3>'}`;
+$('detailModal').classList.add('open');
+document.querySelectorAll('[data-openphoto]').forEach(im=>im.onclick=()=>{let i=+im.dataset.openphoto;let p=r.photos[i];openViewer(blobOf(p),p.name||'mystery-photo.jpg')});
+document.querySelectorAll('[data-savephoto]').forEach(b=>b.onclick=()=>{let i=+b.dataset.savephoto;let p=r.photos[i];downloadBlob(blobOf(p),p.name||'mystery-photo.jpg')})}
+function openViewer(blob,name){if(!blob)return; if(viewerUrl)URL.revokeObjectURL(viewerUrl);viewerUrl=URL.createObjectURL(blob);viewerName=name||'mystery-photo.jpg';$('viewerImg').src=viewerUrl;$('viewer').classList.add('open')}
+function downloadBlob(blob,name){if(!blob)return;let u=URL.createObjectURL(blob);let a=document.createElement('a');a.href=u;a.download=name||'mystery-photo.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('downloadPhoto').onclick=()=>{if(viewerUrl){let a=document.createElement('a');a.href=viewerUrl;a.download=viewerName;document.body.appendChild(a);a.click();a.remove()}};
+$('closeViewer').onclick=()=>{$('viewer').classList.remove('open');if(viewerUrl){URL.revokeObjectURL(viewerUrl);viewerUrl=null}};
+$('editBtn').onclick=()=>{let r=records.find(x=>x.id===activeId);$('detailModal').classList.remove('open');openForm(r)};
+$('deleteBtn').onclick=async()=>{if(confirm('この記録を削除しますか？')){await del(activeId);records=await all();$('detailModal').classList.remove('open');refresh()}};
+$('add').onclick=()=>openForm();$('search').oninput=refresh;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.remove('open'));
+
+function bytesToBase64(blob){return new Promise((res,rej)=>{let fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)})}
+function base64ToBlob(data,type){let bin=atob(data),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:type||'application/octet-stream'})}
+$('exportBtn').onclick=async()=>{try{let data=[];for(let r of records){let x={...r,photos:[]};for(let i=0;i<(r.photos||[]).length;i++){let p=r.photos[i],b=blobOf(p);if(b)x.photos.push({name:p.name||p.blob?.name||`photo-${i+1}`,type:b.type||'application/octet-stream',lastModified:p.lastModified||Date.now(),data:await bytesToBase64(b)})}data.push(x)}
+let out={app:'MYSTERY NOTE',version:2,exportedAt:new Date().toISOString(),records:data};let blob=new Blob([JSON.stringify(out)],{type:'application/json'});downloadBlob(blob,`mystery-note-backup-${new Date().toISOString().slice(0,10)}.json`);alert('バックアップを書き出しました。ダウンロードしたJSONファイルを大切に保管してください。')}catch(e){alert('バックアップに失敗しました。写真の容量を減らして再度お試しください。')}};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!confirm('バックアップ内の記録を現在の記録に追加・上書きします。同じIDの記録はバックアップの内容で上書きされます。続けますか？')){e.target.value='';return}
+try{let parsed=JSON.parse(await f.text());if(!parsed||parsed.app!=='MYSTERY NOTE'||!Array.isArray(parsed.records))throw new Error('invalid');for(let item of parsed.records){let r={...item,photos:(item.photos||[]).map(p=>new File([base64ToBlob(p.data,p.type)],p.name||'photo.jpg',{type:p.type||'image/jpeg',lastModified:p.lastModified||Date.now()}))};await put(r)}records=await all();refresh();alert('復元が完了しました。');}catch(err){alert('復元できませんでした。バックアップファイルが正しいか確認してください。')}finally{e.target.value=''}};
+(async()=>{try{db=await openDB();records=await all();refresh()}catch(e){alert('このブラウザでは保存機能を利用できません。最新のChromeなどで開いてください。')}})();
+</script></body></html>
